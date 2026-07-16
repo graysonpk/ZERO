@@ -1,0 +1,114 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("intent_data.csv")
+
+vocab = set()
+
+for sentence in df["text"]:
+    words = sentence.lower().split()
+    for word in words:
+        vocab.add(word)
+
+vocab = sorted(vocab)
+word_to_index = {}
+for i, word in enumerate(vocab):
+    word_to_index[word] = i
+
+def convert_sentance(sentence, vocab, word_to_index):
+    vector = [0] * len(vocab)  # start with all zeros
+    
+    words = sentence.lower().split()
+    for word in words:
+        if word in word_to_index:
+            index = word_to_index[word]
+            vector[index] = 1
+    
+    return vector
+
+test = "play some music"
+vector = convert_sentance(test, vocab, word_to_index)
+print(f"Sentence: {test}")
+print(f"Vector length: {len(vector)}")
+print(f"Vector: {vector}")
+
+
+for i, value in enumerate(vector):
+    if value == 1:
+        print(f"Position {i} = '{vocab[i]}'")
+
+X = []
+for sentence in df["text"]:
+    vector = convert_sentance(sentence, vocab, word_to_index)
+    X.append(vector)
+
+
+INTENTS = ["music", "timer", "app", "weather", "browser", "time", "notes", "screenshot", "chat"]
+
+X = []
+y = []
+
+for _, row in df.iterrows():
+    if row["intent"] in INTENTS:
+        vector = convert_sentance(row["text"], vocab, word_to_index)
+        X.append(vector)
+        y.append(INTENTS.index(row["intent"]))
+
+from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import train_test_split
+import pickle
+
+X, X_test, y, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# create the model
+model = MLPClassifier(
+    hidden_layer_sizes=(256, 128, 64, 32),
+    max_iter=5000,
+    random_state=42,
+    learning_rate_init=0.001,
+    alpha=0.0001,
+    activation='relu',
+    solver='adam',
+    early_stopping=True,
+    validation_fraction=0.1,
+    n_iter_no_change=20
+)
+
+# train it
+model.fit(X, y)
+
+accuracy = model.score(X_test, y_test)
+print(f"Accuracy: {accuracy * 100:.1f}%")
+
+import pickle
+
+with open("intent_model.pkl", "wb") as f:
+    pickle.dump({
+        "model": model,
+        "vocab": vocab,
+        "word_to_index": word_to_index,
+        "intents": INTENTS
+    }, f)
+
+print("Model saved!")
+
+
+
+# how to load model for use
+
+# #with open("intent_model.pkl", "rb") as f:
+#     data = pickle.load(f)
+
+# model = data["model"]
+# vocab = data["vocab"]
+# word_to_index = data["word_to_index"]
+# INTENTS = data["intents"]
+
+# def get_intent(text):
+#     vector = np.array([convert_sentance(text, vocab, word_to_index)])
+#     prediction = model.predict(vector)
+#     confidence = model.predict_proba(vector)
+#     intent = INTENTS[prediction[0]]
+#     score = confidence[0][prediction[0]] * 100
+#     print(f"'{text}' → {intent} ({score:.1f}%)")
+#     return intent

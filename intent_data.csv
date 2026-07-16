@@ -1,0 +1,388 @@
+text,intent
+play some music,music
+play taylor swift,music
+pause the music,music
+skip this song,music
+turn it up,music
+next track,music
+stop the music,music
+resume the music,music
+play something chill,music
+volume up,music
+volume down,music
+what song is this,music
+play rap,music
+play rock music,music
+shuffle my playlist,music
+turn the music down,music
+previous song,music
+play drake,music
+play something loud,music
+turn volume to 50,music
+set a timer for 10 minutes,timer
+remind me in 30 minutes,timer
+set timer 5 mins,timer
+timer for 1 hour,timer
+remind me at 5pm,timer
+set an alarm,timer
+wake me up in 20 minutes,timer
+set a 2 minute timer,timer
+remind me to take my medicine,timer
+alarm for 7am,timer
+countdown 10 minutes,timer
+set a timer for 1 minute,timer
+remind me in an hour,timer
+open chrome,app
+open spotify,app
+open calculator,app
+launch discord,app
+open vscode,app
+start notepad,app
+open file explorer,app
+launch steam,app
+open excel,app
+start word,app
+open task manager,app
+launch minecraft,app
+open firefox,app
+launch obs,app
+open zoom,app
+what is the weather,weather
+is it going to rain,weather
+how cold is it outside,weather
+weather today,weather
+do I need a jacket,weather
+whats the forecast,weather
+is it hot outside,weather
+will it snow today,weather
+what is the temperature,weather
+hows the weather looking,weather
+is it windy outside,weather
+what is the humidity,weather
+search for gaming chairs,browser
+google pizza places near me,browser
+look up python tutorials,browser
+search amazon for keyboards,browser
+find me flights to new york,browser
+go to youtube,browser
+open pizzahut.com,browser
+search the web for recipes,browser
+look up the news,browser
+find restaurants near me,browser
+google that for me,browser
+search for arduino wires,browser
+look up how to code in python,browser
+find me a good movie,browser
+what time is it,time
+what is todays date,time
+what day is it,time
+current time,time
+what year is it,time
+what month is it,time
+tell me the time,time
+whats the date today,time
+what time is it right now,time
+save a note,notes
+remember that,notes
+write this down,notes
+read my notes,notes
+what did I save,notes
+add to my list,notes
+note this down,notes
+save this for later,notes
+read back my notes,notes
+what are my notes,notes
+take a screenshot,screenshot
+screenshot,screenshot
+capture my screen,screenshot
+what is on my screen,screenshot
+snap a screenshot,screenshot
+take a picture of my screen,screenshot
+how are you,chat
+tell me a joke,chat
+what do you think about,chat
+explain quantum physics,chat
+help me write an email,chat
+whats the meaning of life,chat
+talk to me,chat
+what is the capital of france,chat
+who invented the telephone,chat
+can you help me,chat
+tell me something interesting,chat
+what should I eat for dinner,chat
+give me advice,chat
+what do you recommend,chat
+who are you,chat
+what can you do,chat
+tell me about yourself,chat
+text,intent
+play some music,music
+play taylor swift,music
+pause the music,music
+skip this song,music
+turn it up,music
+next track,music
+stop the music,music
+resume the music,music
+play something chill,music
+volume up,music
+volume down,music
+what song is this,music
+play rap,music
+play rock music,music
+shuffle my playlist,music
+turn the music down,music
+previous song,music
+play drake,music
+play something loud,music
+turn volume to 50,music
+play some hip hop,music
+play jazz music,music
+play something upbeat,music
+turn off the music,music
+play my playlist,music
+play some country,music
+play the next song,music
+what artist is this,music
+play some pop music,music
+turn the volume up,music
+lower the volume,music
+play some classical,music
+queue up some music,music
+play something relaxing,music
+skip to the next track,music
+play some edm,music
+play something happy,music
+turn it down a bit,music
+play some r&b,music
+what album is this,music
+set a timer for 10 minutes,timer
+remind me in 30 minutes,timer
+set timer 5 mins,timer
+timer for 1 hour,timer
+remind me at 5pm,timer
+set an alarm,timer
+wake me up in 20 minutes,timer
+set a 2 minute timer,timer
+remind me to take my medicine,timer
+alarm for 7am,timer
+countdown 10 minutes,timer
+set a timer for 1 minute,timer
+remind me in an hour,timer
+set a 45 minute timer,timer
+remind me to drink water,timer
+set a timer for 90 seconds,timer
+wake me up at 8am,timer
+remind me in 15 minutes,timer
+set a 3 hour timer,timer
+alarm for tomorrow morning,timer
+remind me to call mom,timer
+set a cooking timer,timer
+remind me at noon,timer
+countdown from 60 seconds,timer
+set a reminder for 6pm,timer
+wake me up in 10 minutes,timer
+set a timer for half an hour,timer
+remind me in 5 minutes,timer
+alarm for 6:30am,timer
+set a 20 minute timer,timer
+open chrome,app
+open spotify,app
+open calculator,app
+launch discord,app
+open vscode,app
+start notepad,app
+open file explorer,app
+launch steam,app
+open excel,app
+start word,app
+open task manager,app
+launch minecraft,app
+open firefox,app
+launch obs,app
+open zoom,app
+open photoshop,app
+launch illustrator,app
+open premiere pro,app
+start blender,app
+open slack,app
+launch teams,app
+open outlook,app
+start paint,app
+open powershell,app
+launch terminal,app
+open control panel,app
+start settings,app
+open camera,app
+launch chrome,app
+open brave browser,app
+what is the weather,weather
+is it going to rain,weather
+how cold is it outside,weather
+weather today,weather
+do I need a jacket,weather
+whats the forecast,weather
+is it hot outside,weather
+will it snow today,weather
+what is the temperature,weather
+hows the weather looking,weather
+is it windy outside,weather
+what is the humidity,weather
+will it be sunny tomorrow,weather
+whats the weather like outside,weather
+should I bring an umbrella,weather
+how hot is it today,weather
+is it freezing outside,weather
+what is the uv index,weather
+is there a storm coming,weather
+what is the weather forecast for tomorrow,weather
+will it rain this weekend,weather
+how warm is it outside,weather
+is it a good day to go outside,weather
+what is the wind speed,weather
+is it cloudy today,weather
+will it be cold tomorrow,weather
+what is the dew point,weather
+is it safe to drive in this weather,weather
+how is the weather this week,weather
+will it be nice outside today,weather
+search for gaming chairs,browser
+google pizza places near me,browser
+look up python tutorials,browser
+search amazon for keyboards,browser
+find me flights to new york,browser
+go to youtube,browser
+open pizzahut.com,browser
+search the web for recipes,browser
+look up the news,browser
+find restaurants near me,browser
+google that for me,browser
+search for arduino wires,browser
+look up how to code in python,browser
+find me a good movie,browser
+search for the best laptops,browser
+look up stock prices,browser
+find me a recipe for pasta,browser
+google the news today,browser
+search for mechanical keyboards,browser
+look up the score of the game,browser
+find me hotels in miami,browser
+search youtube for tutorials,browser
+look up python documentation,browser
+find cheap flights,browser
+google maps directions,browser
+search for best restaurants,browser
+look up movie reviews,browser
+find me a good book,browser
+search reddit for gaming,browser
+look up the weather forecast,browser
+what time is it,time
+what is todays date,time
+what day is it,time
+current time,time
+what year is it,time
+what month is it,time
+tell me the time,time
+whats the date today,time
+what time is it right now,time
+what day of the week is it,time
+what is the current time,time
+tell me todays date,time
+what week is it,time
+how many days until christmas,time
+what time zone are we in,time
+what is the time in japan,time
+how many hours until midnight,time
+what time does the sun set,time
+what time does the sun rise,time
+what is the date and time,time
+save a note,notes
+remember that,notes
+write this down,notes
+read my notes,notes
+what did I save,notes
+add to my list,notes
+note this down,notes
+save this for later,notes
+read back my notes,notes
+what are my notes,notes
+add a note,notes
+save this idea,notes
+write a reminder,notes
+read my saved notes,notes
+add this to my notes,notes
+keep a note of this,notes
+save this thought,notes
+what notes do I have,notes
+add to my todo list,notes
+write this in my notes,notes
+delete my notes,notes
+clear my notes,notes
+show me my notes,notes
+save this information,notes
+add a new note,notes
+take a screenshot,screenshot
+screenshot,screenshot
+capture my screen,screenshot
+what is on my screen,screenshot
+snap a screenshot,screenshot
+take a picture of my screen,screenshot
+capture the screen,screenshot
+take a screen capture,screenshot
+grab a screenshot,screenshot
+screenshot this,screenshot
+save a screenshot,screenshot
+capture what is on screen,screenshot
+take a snap of my screen,screenshot
+screenshot my desktop,screenshot
+capture my display,screenshot
+how are you,chat
+tell me a joke,chat
+what do you think about,chat
+explain quantum physics,chat
+help me write an email,chat
+whats the meaning of life,chat
+talk to me,chat
+what is the capital of france,chat
+who invented the telephone,chat
+can you help me,chat
+tell me something interesting,chat
+what should I eat for dinner,chat
+give me advice,chat
+what do you recommend,chat
+who are you,chat
+what can you do,chat
+tell me about yourself,chat
+what is artificial intelligence,chat
+explain machine learning,chat
+tell me a fun fact,chat
+what is the speed of light,chat
+who was albert einstein,chat
+explain how computers work,chat
+what is the theory of relativity,chat
+tell me about space,chat
+what is the biggest planet,chat
+who wrote harry potter,chat
+what is the tallest building,chat
+explain blockchain,chat
+what is cryptocurrency,chat
+tell me about history,chat
+who was napoleon,chat
+what caused world war 2,chat
+explain climate change,chat
+what is gravity,chat
+tell me about dinosaurs,chat
+what is the internet,chat
+explain how planes fly,chat
+what is the stock market,chat
+who is the president,chat
+tell me about music theory,chat
+what is photosynthesis,chat
+explain evolution,chat
+what is dark matter,chat
+tell me about black holes,chat
+what is the universe made of,chat
+explain how the brain works,chat
+what is consciousness,chat
+tell me something random,chat
+what is your favorite color,chat
