@@ -220,8 +220,12 @@ def handle_menu(choice):
 
 def main():
     print('ZERO is booted up')
-    user = input('Enter:')
-    chat(user)
-
+    while True:
+        user = input('Enter: ')
+        if not user.strip():
+            continue
+        result = chat(user)
+        if result:
+            print(f"ZERO: {result['response']}")
 
 main()

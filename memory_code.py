@@ -57,7 +57,7 @@ def generate_quick_summary(conversation_id):
         model="llama3.2",  # fast small model
         messages=[{
             "role": "user",
-            "content": f"Summarize this conversation in one sentence:\n{convo_text}"
+            "content": f"Summarize this conversation in one sentence:\n{convo_text}, a very short sentance, about the main topic of the conversation"
         }]
     )
     
