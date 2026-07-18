@@ -11,8 +11,10 @@ from dotenv import load_dotenv
 from tools.Calender import get_calendar_service,get_events, add_event
 import os
 import threading
+from intent_model import add_to_training_data
 load_dotenv()  # reads the .env file
 from tools.tools import (
+    open_app,
     web_search,
     get_weather,
     play_music,
@@ -40,6 +42,14 @@ from tools.tools import (
     amazon_search
 )
 from memory_code import print_conversations
+import time
+import datetime
+from intent_model import add_to_training_data, edit_last_training_entry
+
+# global stuff
+last_INTENT = []
+last_message_time = time.time()
+SLEEPING = False
 def boot_system():
     try:
         with open("intent_model.pkl", "rb") as f:
@@ -90,12 +100,45 @@ def boot_system():
         t.start()
         print("Context monitor started — updating every 5 minutes")
 
+def create_demon_thread(function):
+    thread = threading.Thread(target=function)
+    thread.daemon = True
+    thread.start()
+
+# test
 
 
+def sleepMode():
+    global SLEEPING
+    if SLEEPING:
+        return
+    SLEEPING = True
+    print('ZERO is now in sleep mode. Say something to wake me up.')
 
-# start threads ***********************************************************
-    start_context_monitor()
 
+def should_sleep():
+    return not SLEEPING and (time.time() - last_message_time) > 60
+
+
+def wake_up():
+    global SLEEPING
+    if not SLEEPING:
+        return
+    SLEEPING = False
+    print('ZERO is awake again.')
+
+
+def checkforSleep():
+    while True:
+        time.sleep(10)
+        if SLEEPING:
+            continue
+        elapsed = time.time() - last_message_time
+        if elapsed > 60:
+            sleepMode()
+
+
+#create_demon_thread(checkforSleep)
 
 
 def menu():
@@ -109,6 +152,7 @@ def menu():
 ║   0     Conversation List            ║
 ║   1     Tools                        ║
 ║   2     Update  (coming soon)        ║
+║   3     Train Intent                 ║
 ║                                      ║
 ║                                      ║
 ║                                      ║
@@ -118,7 +162,30 @@ def menu():
     return choice
 
 
-
+def wrongINTENT(user):
+    print(f"""
+╔══════════════════════════════════════╗
+║              Z E R O                 ║
+║          INTENT ERROR                ║
+╠══════════════════════════════════════╣
+║                                      ║
+║     last intent: {last_INTENT[-1] if last_INTENT else 'none'}       
+║      0     change                    ║
+║      1     exit                      ║
+╚══════════════════════════════════════╝
+""")
+    choice1 = input("Enter: ")
+    if choice1 == "0":
+        new_intent = input("Enter correct intent: ").strip()
+        if new_intent in INTENTS:  # use the already loaded INTENTS
+            edit_last_training_entry(new_intent)
+            last_INTENT[-1] = new_intent
+            print(f"Corrected to: {new_intent}")
+        else:
+            print(f"Invalid. Options: {INTENTS}")
+            wrongINTENT(user)
+    elif choice1 == "1":
+        last_INTENT.clear()
 
 
 from memory_code import start_conversation,end_conversation,save_message,load_conversation
@@ -138,13 +205,156 @@ Always respond in this exact JSON format:
     "memory": ""
 }"""
 
+TOOLS = {
+    "web_search": web_search,
+    "get_weather": get_weather,
+    "open_app": open_app,
+    "play_music": play_music,
+    "pause_music": pause_music,
+    "resume_music": resume_music,
+    "next_track": next_track,
+    "previous_track": previous_track,
+    "set_volume": set_volume,
+    "get_current_track": get_current_track,
+    "set_timer": set_timer,
+    "save_note": save_note,
+    "read_notes": read_notes,
+    "take_screenshot": take_screenShot,
+    "analyze_screenshot": anilize_screenshot,
+    "run_code": run_code,
+    "start_browser": start_browser,
+    "open_url": open_url,
+    "google_search": google_search,
+    "get_page_text": get_page_text,
+    "click_element": click_element,
+    "fill_input": fill_input,
+    "scroll_page": scroll_page,
+    "close_browser": close_browser,
+    "amazon_search": amazon_search,
+}
+
+
+
+
+def take_actions(output):
+    actions = output.get("actions", [])
+    
+    if not actions:
+        return {}
+    
+    results = {}
+    
+    for action in actions:
+        tool = action.get("tool")
+        params = action.get("params", {})
+        
+        if tool in TOOLS:
+            print(f"  → Running {tool}...")
+            try:
+                result = TOOLS[tool](**params)
+                results[tool] = result
+                print(f"  ✓ {tool}: {result}")
+            except Exception as e:
+                results[tool] = f"Error: {e}"
+                print(f"  ✗ {tool} failed: {e}")
+        else:
+            print(f"  ✗ Unknown tool: {tool}")
+    
+    return results
+
+def fast_path(intent, user_input):
+    text = user_input.lower()
+    
+    if intent == "time":
+        now = datetime.datetime.now().strftime("%I:%M %p on %A %B %d")
+        return {"response": f"It is {now} sir.", "short_response": now, "actions": [], "steps": [], "memory": ""}
+    
+    if intent == "screenshot":
+        return {"response": "Taking a screenshot sir.", "short_response": "Screenshot taken.", "actions": [{"tool": "take_screenshot", "params": {}}], "steps": [], "memory": ""}
+    
+    if intent == "weather":
+        return {"response": "Checking the weather sir.", "short_response": "Checking weather.", "actions": [{"tool": "get_weather", "params": {}}], "steps": [], "memory": ""}
+    
+    if intent == "music":
+        if any(w in text for w in ["pause", "stop"]):
+            return {"response": "Pausing music sir.", "short_response": "Paused.", "actions": [{"tool": "pause_music", "params": {}}], "steps": [], "memory": ""}
+        if any(w in text for w in ["next", "skip"]):
+            return {"response": "Skipping track sir.", "short_response": "Skipping.", "actions": [{"tool": "next_track", "params": {}}], "steps": [], "memory": ""}
+        if any(w in text for w in ["previous", "back"]):
+            return {"response": "Going back sir.", "short_response": "Previous track.", "actions": [{"tool": "previous_track", "params": {}}], "steps": [], "memory": ""}
+        if any(w in text for w in ["resume", "continue"]):
+            return {"response": "Resuming music sir.", "short_response": "Resuming.", "actions": [{"tool": "resume_music", "params": {}}], "steps": [], "memory": ""}
+        if any(w in text for w in ["volume up", "turn up"]):
+            return {"response": "Turning up the volume sir.", "short_response": "Volume up.", "actions": [{"tool": "set_volume", "params": {"volume": 80}}], "steps": [], "memory": ""}
+        if any(w in text for w in ["volume down", "turn down"]):
+            return {"response": "Turning down the volume sir.", "short_response": "Volume down.", "actions": [{"tool": "set_volume", "params": {"volume": 30}}], "steps": [], "memory": ""}
+        if any(w in text for w in ["what song", "what is playing", "current track"]):
+            return {"response": "Checking what is playing sir.", "short_response": "Checking track.", "actions": [{"tool": "get_current_track", "params": {}}], "steps": [], "memory": ""}
+
+    if intent == "notes":
+        if any(w in text for w in ["read", "show", "what"]):
+            return {"response": "Reading your notes sir.", "short_response": "Reading notes.", "actions": [{"tool": "read_notes", "params": {}}], "steps": [], "memory": ""}
+
+    # not a fast path command
+    return None
+
+import numpy as np
+from intent_model import *
+
+import pickle
+import numpy as np
+
+with open("intent_model.pkl", "rb") as f:
+    data = pickle.load(f)
+
+intent_model = data["model"]
+intent_vocab = data["vocab"]
+intent_word_to_index = data["word_to_index"]
+INTENTS = data["intents"]
+
+def get_intent(text):
+    global last_INTENT
+    vector = np.array([convert_sentance(text, intent_vocab, intent_word_to_index)])
+    prediction = intent_model.predict(vector)
+    confidence = intent_model.predict_proba(vector)
+    intent = INTENTS[prediction[0]]
+    score = confidence[0][prediction[0]] * 100
+    add_to_training_data(text, intent)
+    return intent, score
+
+import sqlite3
+def reset_all_conversations():
+    conn = sqlite3.connect("zero_conversations.db")
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM messages")
+    cursor.execute("DELETE FROM conversations")
+    conn.commit()
+    conn.close()
+    conversation_history.clear()
+    print("All conversations cleared")
+
+#reset_all_conversations()``
+
+
 def chat(user_input,ID=None):
     
-    global current_conversation_id    
+    global current_conversation_id
+    global last_message_time, SLEEPING
+
+
+    last_message_time = time.time()
+    if SLEEPING:
+        wake_up()
     # menu trigger
     if user_input.strip() == "/?":
         choice = menu()
         handle_menu(choice)
+        return None
+    if user_input.strip() == "/x":
+        print(f"-------Last INTENT is wrong------")
+        print(f"Last Intent: {last_INTENT}")
+        wrongINTENT(user_input)
+        print("----------------------------------")
         return None
     if ID:
         current_conversation_id = ID
@@ -168,9 +378,23 @@ def chat(user_input,ID=None):
     # keep last 20 messages
     if len(conversation_history) > 20:
         conversation_history.pop(0)
+
+    intent,score = get_intent(user_input)
+    last_INTENT.append(intent)
+    if score > 75:
+        fast = fast_path(intent, user_input)
+        if fast:
+            print("  Fast path — skipping Ollama")
+            results = take_actions(fast)
+            if results:
+                fast["response"] += f" — {list(results.values())[0]}"
+            return fast
+    print('*'*100)
+    print(f"INTENT: {intent} -> Confidence: {score}")
+    print('*'*100)
     
     # ask ollama
-    response = ollama.chat(
+    response = ollama.chat( 
         model="llama3.2",
         format="json",
         messages=[
@@ -211,21 +435,34 @@ def handle_menu(choice):
         print("  take_screenshot, browser_control, amazon_search")
     elif choice == "2":
         print("\n  Update coming soon sir.")
+    elif choice == "3":
+        create_demon_thread(train_intent_model())
+        print("training model....")
+        main()
+        
     elif choice == "?":
         print("\n  Type anything to talk to ZERO.")
         print("  Say 'new conversation' to start fresh.")
         print("  Type /? anytime to open this menu.")
+        print(" Type /x after a Wrong Intent predection")
+        main()
+
     else:
         print("\n  Unknown option sir.")
 
 def main():
     print('ZERO is booted up')
     while True:
-        user = input('Enter: ')
+        if SLEEPING:
+            user = input('Wake me up: ')
+        else:
+            user = input('You: ')
         if not user.strip():
             continue
         result = chat(user)
         if result:
             print(f"ZERO: {result['response']}")
 
-main()
+
+if __name__ == "__main__":
+    main()

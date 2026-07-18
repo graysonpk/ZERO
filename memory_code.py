@@ -142,4 +142,3 @@ def print_conversations():
         print(f"  [{id}] {started_at} | {topic or 'no topic'}")
         print(f"       {summary or 'no summary'}")
         print()
-
