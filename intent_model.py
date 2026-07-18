@@ -72,23 +72,23 @@ def train_intent_model():
 
 
 
-    # train it
-    model.fit(X, y)
+    # # train it
+    # model.fit(X, y)
 
-    accuracy = model.score(X_test, y_test)
-    print(f"Accuracy: {accuracy * 100:.1f}%")
+    # accuracy = model.score(X_test, y_test)
+    # print(f"Accuracy: {accuracy * 100:.1f}%")
 
-    import pickle
+    # import pickle
 
-    with open("intent_model.pkl", "wb") as f:
-        pickle.dump({
-            "model": model,
-            "vocab": vocab,
-            "word_to_index": word_to_index,
-            "intents": INTENTS
-        }, f)
+    # with open("intent_model.pkl", "wb") as f:
+    #     pickle.dump({
+    #         "model": model,
+    #         "vocab": vocab,
+    #         "word_to_index": word_to_index,
+    #         "intents": INTENTS
+    #     }, f)
 
-    print("Model saved!")
+    # print("Model saved!")
 
 
 
@@ -117,5 +117,3 @@ def edit_last_training_entry(new_intent):
     df.to_csv("intent_data.csv", index=False)
     print(f"Last entry updated to: {new_intent}")
 
-
-train_intent_model()

@@ -196,14 +196,38 @@ conversation_history = []
 current_conversation_id = start_conversation()
 
 SYSTEM_PROMPT = """You are ZERO, a personal AI assistant.
+
+You have access to these tools:
+- web_search(query)
+- get_weather()
+- open_app(app_name)
+- play_music(song, artist)
+- pause_music()
+- resume_music()
+- next_track()
+- previous_track()
+- set_volume(volume)
+- get_current_track()
+- set_timer(hours, minutes, seconds, label)
+- save_note(title, content)
+- read_notes()
+- take_screenshot()
+- amazon_search(query)
+- google_search(query)
+- open_url(url)
+
 Always respond in this exact JSON format:
 {
     "response": "your full response here",
     "short_response": "one sentence version",
-    "actions": [],
+    "actions": [{"tool": "tool_name", "params": {"param": "value"}}],
     "steps": [],
     "memory": ""
-}"""
+}
+
+Rules:
+- actions is always a list, use [] if no tools needed
+- never break the JSON format"""
 
 TOOLS = {
     "web_search": web_search,
@@ -336,85 +360,140 @@ def reset_all_conversations():
 #reset_all_conversations()``
 
 
-def chat(user_input,ID=None):
+def chat(user_input, ID=None):
     
     global current_conversation_id
     global last_message_time, SLEEPING
-
-
     last_message_time = time.time()
     if SLEEPING:
         wake_up()
-    # menu trigger
+    
     if user_input.strip() == "/?":
         choice = menu()
         handle_menu(choice)
         return None
+    
     if user_input.strip() == "/x":
         print(f"-------Last INTENT is wrong------")
         print(f"Last Intent: {last_INTENT}")
         wrongINTENT(user_input)
         print("----------------------------------")
         return None
+    
     if ID:
         current_conversation_id = ID
         messages = load_conversation(ID)
         conversation_history.clear()
         conversation_history.extend(messages[-20:])
     
-    # check for new conversation command
     if user_input.lower() in ["new conversation", "start over", "reset"]:
         end_conversation(current_conversation_id, "User ended conversation", "general")
         conversation_history.clear()
         current_conversation_id = start_conversation()
         return {"response": "Starting fresh sir.", "short_response": "New conversation started.", "actions": [], "steps": [], "memory": ""}
     
-    # save user message
     save_message(current_conversation_id, "user", user_input)
-    
-    # add to buffer
     conversation_history.append({"role": "user", "content": user_input})
-    
-    # keep last 20 messages
     if len(conversation_history) > 20:
         conversation_history.pop(0)
 
-    intent,score = get_intent(user_input)
+    intent, score = get_intent(user_input)
     last_INTENT.append(intent)
-    if score > 75:
-        fast = fast_path(intent, user_input)
-        if fast:
-            print("  Fast path — skipping Ollama")
-            results = take_actions(fast)
-            if results:
-                fast["response"] += f" — {list(results.values())[0]}"
-            return fast
     print('*'*100)
     print(f"INTENT: {intent} -> Confidence: {score}")
     print('*'*100)
-    
-    # ask ollama
-    response = ollama.chat( 
+
+    # fast path — run tool instantly and feed result to ollama
+    text = user_input.lower()
+    tool_result = None
+
+    if score > 75:
+        if intent == "time":
+            tool_result = f"Current time: {datetime.datetime.now().strftime('%I:%M %p on %A %B %d')}"
+
+        elif intent == "weather":
+            tool_result = get_weather()
+
+        elif intent == "screenshot":
+            take_screenShot()
+            tool_result = "Screenshot taken"
+
+        elif intent == "music":
+            if any(w in text for w in ["pause", "stop"]):
+                tool_result = pause_music()
+            elif any(w in text for w in ["next", "skip"]):
+                tool_result = next_track()
+            elif any(w in text for w in ["previous", "back"]):
+                tool_result = previous_track()
+            elif any(w in text for w in ["resume", "continue"]):
+                tool_result = resume_music()
+            elif any(w in text for w in ["volume up", "turn up"]):
+                tool_result = set_volume(80)
+            elif any(w in text for w in ["volume down", "turn down"]):
+                tool_result = set_volume(30)
+            elif any(w in text for w in ["what song", "what is playing", "current track"]):
+                tool_result = get_current_track()
+
+        elif intent == "notes":
+            if any(w in text for w in ["read", "show", "what"]):
+                tool_result = read_notes()
+
+    # if fast path got a result feed it to ollama
+    if tool_result:
+        response = ollama.chat(
+            model="llama3.2",
+            format="json",
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": f"User said: {user_input}\nTool result: {tool_result}\nGive a natural ZERO style response using this real data."}
+            ] + conversation_history
+        )
+        try:
+            result = json.loads(response["message"]["content"])
+            save_message(current_conversation_id, "assistant", result["response"])
+            conversation_history.append({"role": "assistant", "content": result["response"]})
+            return result
+        except:
+            pass
+
+    # slow path — full ollama
+    response = ollama.chat(
         model="llama3.2",
         format="json",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT}
         ] + conversation_history
     )
-    
+
     reply = response["message"]["content"]
-    
+
     try:
         result = json.loads(reply)
     except json.JSONDecodeError:
         return None
-    
-    # save assistant message
+
+    # run any actions ollama decided on
+    results = take_actions(result)
+
+    # feed action results back if any
+    if results:
+        results_text = "\n".join([f"{k}: {v}" for k, v in results.items()])
+        follow_up = ollama.chat(
+            model="llama3.2",
+            format="json",
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": f"Original request: {user_input}\nTool results:\n{results_text}\nNow give your final response."}
+            ]
+        )
+        try:
+            result = json.loads(follow_up["message"]["content"])
+        except:
+            pass
+
     save_message(current_conversation_id, "assistant", result["response"])
-    
-    # add to buffer
     conversation_history.append({"role": "assistant", "content": result["response"]})
-    
+
     return result
 
 
@@ -465,4 +544,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    while True:
+        try:
+            main()
+        except KeyboardInterrupt:
+            print("ZERO shutting down...")
+            break
+        except Exception as e:
+            print(f"ZERO crashed: {e}")
+            print("Restarting in 3 seconds...")
+            time.sleep(3)
