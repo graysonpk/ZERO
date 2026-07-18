@@ -92,16 +92,6 @@ def train_intent_model():
 
 
 
-    vector = np.array([convert_sentance('set up codding envirment', vocab, word_to_index)])
-    prediction = model.predict(vector)
-    confidence = model.predict_proba(vector)
-    intent = INTENTS[prediction[0]]
-    score = confidence[0][prediction[0]] * 100
-    print(f"'{'set up codding envirment'}' → {intent} ({score:.1f}%)")
-    return intent
-
-
-
 
 
 
