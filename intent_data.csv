@@ -506,3 +506,156 @@ how did u get that information?,chat
 "thank you, that was perfect",chat
 pause music,music
 un pause music,music
+whats up,chat
+what were we talking about?,chat
+what were we talking about?,chat
+do you have access to browser controll tools?,chat
+can you open the odessy movie for moraga rheem theater?,chat
+why not,screenshot
+can you open the broswer to it?,chat
+use your browser controls,chat
+"ok, thank you for trying tho",chat
+"hello, my name is grayson, you are zero, my personal ai assiant. how are you today?",chat
+whats the weather today,weather
+"thank you, can you play imagine by jackjohnson?",chat
+what about banna pancakes by jack johnson,chat
+do you know what song im talking abou ,chat
+"yea, that song, can you play it",chat
+"now the one, thats like, imagine all the people",chat
+"lets countinue this conversation, ask me a follow up question",chat
+whats my name,chat
+whats the weather today?,weather
+"perfect, can you play some music to match the weather?",music
+can you play some?,chat
+perfect,chat
+what song did you play,music
+great song,music
+c:\Users\grays\Desktop\ZERO\ZERO\.venv\Scripts\python.exe c:/Users/grays/Desktop/ZERO/ZERO/intent_model.py,screenshot
+/tools,chat
+create a draft email to a college soccer coach saying thank you for my oppuintiy to work under him in the camnp and I how I thought his philispu about not coaching effort was great,chat
+"hello, how are you doing today,can you tell me the weather",chat
+"hello, how are you today Zero?",chat
+how is your day today ZERO?,chat
+"hello, how is your day ZERO?",chat
+hello?,chat
+how is your day ZERO?,chat
+"what is the best gift for my girlfirend who likes surfing, can you open some ideas up",chat
+open ideas for dinner,browser
+look at surf baords on amazon,browser
+ok pls do,chat
+can you use browers control,chat
+"how do I upddate it, can you do it with a termal comand?",chat
+can you create code that is a new tool for you that allows you to exucte termals comands,chat
+"no, can you code it",chat
+what tools do you have avaible?,chat
+what tools do you have avsaible?,chat
+what tools do you have? anything called testtool?,chat
+"what tools do you have avaible, anything called, testtool?",chat
+"perfect thanks, this was just a test",chat
+create a tool that downloads youtube videos,create_tool
+make a tool to convert pdf files to text,create_tool
+build a tool that checks current crypto prices,create_tool
+zero make a tool that sends me an email,create_tool
+zero create a tool that tracks stock prices,create_tool
+create a tool to resize images,create_tool
+write a tool that summarizes news articles,create_tool
+build a tool to search wikipedia for a topic,create_tool
+make a tool that checks if a website is up or down,create_tool
+zero build a tool that generates random passwords,create_tool
+create a tool to format json data,create_tool
+make a tool that scrapes table data from web pages,create_tool
+build a tool to convert mp3 to wav files,create_tool
+zero create a tool that calculates distance between two cities,create_tool
+create a tool to clean up duplicate files in a folder,create_tool
+make a tool that extracts text from images using ocr,create_tool
+write a tool to lookup domain whois information,create_tool
+zero make a tool that fetches live sports scores,create_tool
+build a tool that shortens long urls,create_tool
+create a tool to translate text into french,create_tool
+make a tool that monitors cpu and memory usage,create_tool
+zero write a tool to compress image files without losing quality,create_tool
+create a tool that checks the weather forecast for a zip code,create_tool
+build a tool to convert markdown files to html,create_tool
+make a tool that generates qr codes from text,create_tool
+zero create a tool to search reddit for popular posts,create_tool
+write a tool that parses csv files into python dictionaries,create_tool
+create a tool to convert currency rates,create_tool
+make a tool that downloads images from a webpage,create_tool
+zero build a tool to track flight status using flight numbers,create_tool
+create a tool that counts word frequency in a document,create_tool
+make a tool to measure internet connection speed,create_tool
+build a tool that generates fake user data for testing,create_tool
+zero write a tool to trim video files,create_tool
+create a tool that scans open ports on an ip address,create_tool
+make a tool to fetch lyrics for a given song title,create_tool
+build a tool that extracts audio from mp4 videos,create_tool
+zero create a tool to schedule automated daily reminders,create_tool
+create a tool that extracts all links from a webpage,create_tool
+make a tool to merge multiple pdf files together,create_tool
+write a tool that converts text to speech,create_tool
+zero build a tool to monitor folder changes in real time,create_tool
+create a tool to lookup ip address geolocation,create_tool
+make a tool that calculates mortgage payments,create_tool
+build a tool to scrape product prices from ebay,create_tool
+zero create a tool that removes backgrounds from images,create_tool
+create a tool to search github repositories,create_tool
+make a tool that checks email inbox for unread messages,create_tool
+write a tool to generate md5 hashes for strings,create_tool
+zero make a tool that converts word documents to pdf,create_tool
+build a tool to track package shipment tracking numbers,create_tool
+create a tool that fetches breaking news headlines,create_tool
+make a tool to bulk rename files in a folder,create_tool
+zero write a tool that converts timestamp to readable date,create_tool
+create a tool to check domain name availability,create_tool
+make a tool that generates color palettes from images,create_tool
+build a tool to read rss feeds from news blogs,create_tool
+zero create a tool that solves math equations from text,create_tool
+create a tool to compress folders into zip archives,create_tool
+make a tool that converts json to excel sheet,create_tool
+write a tool to extract metadata from jpeg photos,create_tool
+zero build a tool that checks live gas prices near me,create_tool
+create a tool to convert units of measurement,create_tool
+make a tool that tracks habit streak logs,create_tool
+build a tool to generate lorem ipsum placeholder text,create_tool
+zero create a tool that automatically posts tweets,create_tool
+create a tool to parse log files for error messages,create_tool
+make a tool that fetches movie info from imdb,create_tool
+write a tool to convert color hex codes to rgb,create_tool
+zero make a tool that measures code execution time,create_tool
+build a tool to search urban dictionary definitions,create_tool
+create a tool that converts csv data to json format,create_tool
+make a tool to generate custom barcode images,create_tool
+zero create a tool that monitors price drops on amazon,create_tool
+build a tool to extract text from scanned documents,create_tool
+create a tool to test regex expressions against strings,create_tool
+make a tool that finds public api endpoints for a service,create_tool
+zero write a tool to fetch trending topics on twitter,create_tool
+create a tool that automatically formats python code,create_tool
+make a tool to convert wav files to mp3 format,create_tool
+build a tool that searches spotify for playlists,create_tool
+zero create a tool to calculate BMI and target calories,create_tool
+create a tool that detects language of a input text,create_tool
+make a tool to list running background processes,create_tool
+write a tool that converts text into ascii art,create_tool
+zero make a tool to track daily water intake,create_tool
+build a tool that scrapes real estate listings,create_tool
+create a tool to split large pdf files into individual pages,create_tool
+make a tool that checks password strength,create_tool
+zero write a tool to validate email address syntax,create_tool
+create a tool that searches stack overflow for questions,create_tool
+make a tool to download subtitles for video files,create_tool
+build a tool that auto converts images to webp format,create_tool
+zero create a tool to calculate tax estimations,create_tool
+create a tool that scrapes recipe ingredients from web links,create_tool
+make a tool to generate secure ssh keys,create_tool
+write a tool that converts text strings to base64,create_tool
+zero build a tool to check steam game server statuses,create_tool
+create a tool to extract tables from pdf documents,create_tool
+make a tool that monitors ping latency to a server,create_tool
+zero make a tool that translates subtitle files,create_tool
+build a tool to check SSL certificate expiration dates,create_tool
+create a tool that converts html files into markdown format,create_tool
+make a tool to scrape search results from duckduckgo,create_tool
+zero create a tool to generate UUID strings,create_toolcreate a new tool that lets you check google maps,chat
+create python code that says hello,coding
+can you create a tool that give ma randdom number,chat

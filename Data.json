@@ -1,0 +1,33 @@
+{
+    "TOOLS": {
+        "web_search": "web_search",
+        "get_weather": "get_weather",
+        "open_app": "open_app",
+        "play_music": "play_music",
+        "pause_music": "pause_music",
+        "resume_music": "resume_music",
+        "next_track": "next_track",
+        "previous_track": "previous_track",
+        "set_volume": "set_volume",
+        "get_current_track": "get_current_track",
+        "set_timer": "set_timer",
+        "save_note": "save_note",
+        "read_notes": "read_notes",
+        "take_screenshot": "take_screenShot",
+        "analyze_screenshot": "anilize_screenshot",
+        "run_code": "run_code",
+        "start_browser": "start_browser",
+        "open_url": "open_url",
+        "google_search": "google_search",
+        "get_page_text": "get_page_text",
+        "click_element": "click_element",
+        "fill_input": "fill_input",
+        "scroll_page": "scroll_page",
+        "close_browser": "close_browser",
+        "amazon_search": "amazon_search"
+    },
+    "Info": {
+        "UdateNeeded": "False",
+        "UpdateName": "ZERO-Verison-1.00"
+    }
+}

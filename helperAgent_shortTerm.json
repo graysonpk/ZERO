@@ -1,0 +1,1 @@
+"prompt: output a direct windows termail code to see what devices im connected to, ONLY output text that is the termail command,  nothing else agent reponse: netsh wlan show networks"

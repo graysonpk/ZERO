@@ -3,10 +3,13 @@ import os
 from github import Github, Auth
 import ollama
 from memory_code import * 
-from main import SYSTEM_PROMPT
-from main import conversation_history
 import json
 import subprocess
+
+global CODE_FOLDER
+global TooLCODE_FOLDER
+global FOLDER
+
 load_dotenv()
 g = Github(os.getenv("GITHUB"))
 def get_repos():
@@ -152,43 +155,52 @@ def install_package(package):
     else:
         return f"Failed to install {package}: {result.stderr}"
 
-def read_file(filename):
+def read_file(filename, folder=None):
     try:
-        with open(filename, "r") as f:
+        with open(_code_path(filename, folder), "r") as f:
             return f.read()
     except Exception as e:
         return f"Error reading file: {e}"
 
-def write_to_file(filename, content):
-    with open(filename, "w") as f:
+def write_to_file(filename, content, folder=None):
+    full_path = _code_path(filename, folder)
+    os.makedirs(os.path.dirname(full_path), exist_ok=True)
+    with open(full_path, "w") as f:
         f.write(content)
-    return f"Written to {filename}"
+    return f"Written to {full_path}"
 
 import ast
 import subprocess
 import re
 
 import os
-
+FOLDER = r"C:\Users\grays\Desktop\ZERO\ZERO\ZeroCODE"
 CODE_FOLDER = r"C:\Users\grays\Desktop\ZERO\ZERO\ZeroCODE"
-os.makedirs(CODE_FOLDER, exist_ok=True)
+TooLCODE_FOLDER = r"C:\Users\grays\Desktop\ZERO\ZERO\NewTools"
+os.makedirs(FOLDER, exist_ok=True)
 
-def createFile(filename, code):
+def _code_path(filename, folder=None):
+    if os.path.isabs(filename):
+        return filename
+    return os.path.join(folder or FOLDER, filename)
+
+def createFile(filename, code, folder=None):
     if not filename.endswith(".py"):
         filename += ".py"
     
-    full_path = os.path.join(CODE_FOLDER, filename)
+    full_path = _code_path(filename, folder)
+    os.makedirs(os.path.dirname(full_path), exist_ok=True)
     
     with open(full_path, "w") as f:
         f.write(code)
     print(f"Created {full_path}")
     return f"Created {full_path}"
 
-def runFile(filename):
+def runFile(filename, folder=None):
     if not filename.endswith(".py"):
         filename += ".py"
     
-    full_path = os.path.join(CODE_FOLDER, filename)
+    full_path = _code_path(filename, folder)
     
     try:
         result = subprocess.run(
@@ -223,9 +235,9 @@ def runFile(filename):
     except Exception as e:
         return f"Could not run: {e}"
 
-def check_syntax(filename):
+def check_syntax(filename, folder=None):
     try:
-        with open(filename, "r") as f:
+        with open(_code_path(filename, folder), "r") as f:
             source = f.read()
         ast.parse(source)
         return f"No syntax errors in {filename}"
@@ -234,22 +246,23 @@ def check_syntax(filename):
     except FileNotFoundError:
         return f"File not found: {filename}"
 
-def debug_file(filename):
+def debug_file(filename, folder=None):
     print(f"Checking {filename}...")
+    full_path = _code_path(filename, folder)
     
-    syntax = check_syntax(filename)
+    syntax = check_syntax(filename, folder)
     print(f"Syntax: {syntax}")
     
     if "Syntax error" in syntax:
         return syntax
     
     print("Running...")
-    output = runFile(filename)
+    output = runFile(filename, folder)
     print(f"Output: {output}")
     
     if "Error" in output:
         print("Asking DeepSeek to fix...")
-        with open(filename, "r") as f:
+        with open(full_path, "r") as f:
             source = f.read()
         
         response = ollama.chat(
@@ -276,7 +289,7 @@ Respond in JSON:
         try:
             result = json.loads(response["message"]["content"])
             fixed_code = result["code"].replace("```python", "").replace("```", "").strip()
-            fixed_filename = filename.replace(".py", "_fixed.py")
+            fixed_filename = os.path.splitext(full_path)[0] + "_fixed.py"
             with open(fixed_filename, "w") as f:
                 f.write(fixed_code)
             print(f"Fixed code saved to {fixed_filename}")
@@ -297,7 +310,8 @@ CODE_TOOLS = {
     "write_to_file": write_to_file,
 }
 
-def execute_plan(plan):
+def execute_plan(plan, folder=None):
+    folder = folder or FOLDER
     print(f"\n  Plan: {plan['plan_summary']}")
     print(f"  Steps: {len(plan['steps'])}\n")
     
@@ -313,6 +327,11 @@ def execute_plan(plan):
         
         if action in CODE_TOOLS:
             try:
+                if action in {
+                    "create_file", "run_file", "check_syntax", "debug_file",
+                    "read_file", "write_to_file",
+                }:
+                    params.setdefault("folder", folder)
                 result = CODE_TOOLS[action](**params)
                 results[f"step_{num}"] = result
                 print(f"  ✓ {result[:100] if result else 'done'}")
@@ -320,7 +339,7 @@ def execute_plan(plan):
                 # if a step fails stop and debug
                 if result and "Error" in str(result):
                     print(f"  ✗ Error detected — asking AI to fix...")
-                    fix = fix_error(result, params.get("filename", ""))
+                    fix = fix_error(result, params.get("filename", ""), folder)
                     if fix:
                         print(f"  Fix: {fix}")
                     
@@ -332,8 +351,8 @@ def execute_plan(plan):
     
     return results
 
-def fix_error(error, filename=""):
-    code = read_file(filename) if filename else ""
+def fix_error(error, filename="", folder=None):
+    code = read_file(filename, folder) if filename else ""
     
     response = ollama.chat(
         model="deepseek-coder-v2",
@@ -363,14 +382,15 @@ Respond in JSON:
         
         # save fixed code
         if result.get("code") and filename:
-            write_to_file(filename, result["code"])
+            write_to_file(filename, result["code"], folder)
             print(f"  Fixed code saved to {filename}")
         
         return result["response"]
     except:
         return None
 
-def CodeZERO_agent(user_input):
+def CodeZERO_agent(user_input, NewTool):
+    target_folder = TooLCODE_FOLDER if NewTool else FOLDER
     print(f"\n  Making plan for: {user_input}")
     
     # make a plan
@@ -380,15 +400,16 @@ def CodeZERO_agent(user_input):
         return None
     
     # execute the plan
-    results = execute_plan(plan)
+    results = execute_plan(plan, target_folder)
     
     # summarize what happened
-    response = ollama.chat(
-    model="deepseek-coder-v2",
-    format="json",
-    messages=[{
-        "role": "user",
-        "content": f"""Summarize what was accomplished.
+    try:
+        response = ollama.chat(
+            model="deepseek-coder-v2",
+            format="json",
+            messages=[{
+                "role": "user",
+                "content": f"""Summarize what was accomplished.
 Results: {results}
 Respond in JSON:
 {{
@@ -397,8 +418,12 @@ Respond in JSON:
     "files_created": [],
     "errors": []
 }}"""
-    }]
-)
+            }]
+        )
+    except ollama.ResponseError as e:
+        print(f"  Summarization failed (Ollama status {e.status_code}): {e.error}")
+        return results
+
     try:
         result = json.loads(response["message"]["content"])
         print(f"\n  Summary: {result['summary']}")
@@ -407,4 +432,3 @@ Respond in JSON:
         return results
 
 # test it
-CodeZERO_agent("can you make a python code that takes in python code and make a window pop up and display the code in a modern desgin")

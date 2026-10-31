@@ -1,4 +1,14 @@
-import time
-for i in range(100):
-    print(i, end="\r", flush=True) 
-    time.sleep(0.05)
+import edge_tts
+import asyncio
+import subprocess
+import os
+
+async def speak_async(text, voice="en-GB-RyanNeural"):
+    communicate = edge_tts.Communicate(text, voice=voice)
+    await communicate.save("speech.mp3")
+    subprocess.Popen(["start", "speech.mp3"], shell=True)
+
+def speak(text):
+    asyncio.run(speak_async(text))
+
+speak("ZERO is online sir.")

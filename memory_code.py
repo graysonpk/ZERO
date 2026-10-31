@@ -142,3 +142,20 @@ def print_conversations():
         print(f"  [{id}] {started_at} | {topic or 'no topic'}")
         print(f"       {summary or 'no summary'}")
         print()
+
+import sqlite3
+from main import conversation_history
+from main import last_INTENT
+
+def reset_all_data():
+    conn = sqlite3.connect("zero_conversations.db")
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM messages")
+    cursor.execute("DELETE FROM conversations")
+    cursor.execute("DELETE FROM sqlite_sequence WHERE name='messages'")
+    cursor.execute("DELETE FROM sqlite_sequence WHERE name='conversations'")
+    conn.commit()
+    conn.close()
+    conversation_history.clear()
+    last_INTENT.clear()
+    print("All conversation data reset to zero")

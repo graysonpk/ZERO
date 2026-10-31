@@ -241,14 +241,33 @@ def anilize_screenshot(image_path, prompt):
     url = "http://localhost:11434/api/generate"
     
     payload = {
-        "model": "llama3.2-vision",
+        "model": "llava",
         "prompt": prompt,
         "images": [image_data],
         "stream": False
     }
     
     response = requests.post(url, json=payload)
-    return response.json()['response']
+    try:
+        data = response.json()
+    except ValueError:
+        raise RuntimeError(f"Invalid JSON returned from {url}: {response.text}")
+
+    if response.status_code != 200:
+        raise RuntimeError(f"API error {response.status_code}: {data}")
+
+    if isinstance(data, dict):
+        if "response" in data:
+            return data["response"]
+        if "output" in data:
+            return data["output"]
+        if "result" in data:
+            return data["result"]
+        if "results" in data:
+            return data["results"]
+        raise KeyError(f"Unexpected API response structure: {data}")
+
+    return data
 #------------run-code-----------------------#
 def run_code(filename):
     subprocess.run(["python", filename])
@@ -365,4 +384,9 @@ def amazon_search(query):
         return f"Could not search Amazon: {e}"
 
 
-
+def createThread(function, *arg):
+    thread = threading.Thread(target = function, args = arg)
+    thread.daemon = True
+    thread.start()
+def createNewTools(prompt, newTool = False):
+    pass
