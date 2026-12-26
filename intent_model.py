@@ -1,6 +1,20 @@
 import pandas as pd
 import numpy as np
 
+INTENTS = [
+    "music",
+    "timer",
+    "app",
+    "weather",
+    "browser",
+    "time",
+    "notes",
+    "screenshot",
+    "chat",
+    "coding",
+    "create_tool",
+]
+
 
 def convert_sentance(sentence, vocab, word_to_index):
     vector = [0] * len(vocab)  # start with all zeros
@@ -17,7 +31,15 @@ def convert_sentance(sentence, vocab, word_to_index):
 
 
 def train_intent_model():
-    df = pd.read_csv("intent_data.csv")
+    df = pd.read_csv("intent_data.csv", dtype=str).fillna("")
+    df["text"] = df["text"].str.strip()
+    df["intent"] = df["intent"].str.strip()
+    invalid_rows = df[~df["intent"].isin(INTENTS)]
+    if not invalid_rows.empty:
+        print(f"Skipping {len(invalid_rows)} rows with unknown intents.")
+    df = df[df["intent"].isin(INTENTS)]
+    if df.empty:
+        raise ValueError("No training rows found for the supported intents.")
 
     vocab = set()
 
@@ -39,22 +61,21 @@ def train_intent_model():
         X.append(vector)
 
 
-    INTENTS = ["music", "timer", "app", "weather", "browser", "time", "notes", "screenshot", "chat","coding"]
-
     X = []
     y = []
 
     for _, row in df.iterrows():
-        if row["intent"] in INTENTS:
-            vector = convert_sentance(row["text"], vocab, word_to_index)
-            X.append(vector)
-            y.append(INTENTS.index(row["intent"]))
+        vector = convert_sentance(row["text"], vocab, word_to_index)
+        X.append(vector)
+        y.append(INTENTS.index(row["intent"]))
 
     from sklearn.neural_network import MLPClassifier
     from sklearn.model_selection import train_test_split
     import pickle
 
-    X, X_test, y, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+    X, X_test, y, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42, stratify=y
+    )
 
     # create the model
     model = MLPClassifier(
@@ -115,4 +136,3 @@ def edit_last_training_entry(new_intent):
     df.iloc[-1, df.columns.get_loc("intent")] = new_intent
     df.to_csv("intent_data.csv", index=False)
     print(f"Last entry updated to: {new_intent}")
-

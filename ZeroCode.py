@@ -73,7 +73,18 @@ Always respond in this exact JSON format:
     "memory": ""
 }"""
 
-def make_plan(user_input):
+def make_plan(user_input, new_tool=False):
+    tool_instructions = ""
+    if new_tool:
+        tool_instructions = """
+This is a NEW ZERO TOOL, not a standalone script:
+- Create a Python module containing at least one public top-level function that ZERO can call.
+- Give each callable tool function a docstring and clear parameters.
+- Keep imports and definitions at module level; do not run the tool or perform work at import time.
+- Do not add a main block or examples that execute automatically.
+- Include a check_syntax step after creating the module. Do not run the generated tool.
+"""
+
     response = ollama.chat(
         model="deepseek-coder-v2",
         format="json",
@@ -84,6 +95,7 @@ Write the FULL code in the create_file step params. Do not leave code empty.
 
 Task: {user_input}
 
+{tool_instructions}
 Available actions:
 - create_file(filename, code) — create a python file. code param must contain the FULL python code
 - run_file(filename) — run a python file
@@ -394,11 +406,22 @@ def CodeZERO_agent(user_input, NewTool):
     print(f"\n  Making plan for: {user_input}")
     
     # make a plan
-    plan = make_plan(user_input)
+    plan = make_plan(user_input, new_tool=NewTool)
     if not plan:
         print("  Could not make plan")
         return None
-    
+
+    if NewTool and not any(
+        step.get("action") == "create_file" for step in plan.get("steps", [])
+    ):
+        print("  The tool plan did not include a file to create.")
+        return {
+            "summary": "I couldn't create the tool because the plan did not include a Python file.",
+            "success": False,
+            "files_created": [],
+            "errors": ["No create_file step was included."],
+        }
+
     # execute the plan
     results = execute_plan(plan, target_folder)
     

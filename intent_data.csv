@@ -115,7 +115,6 @@ what do you recommend,chat
 who are you,chat
 what can you do,chat
 tell me about yourself,chat
-text,intent
 play some music,music
 play taylor swift,music
 pause the music,music
@@ -656,6 +655,226 @@ zero make a tool that translates subtitle files,create_tool
 build a tool to check SSL certificate expiration dates,create_tool
 create a tool that converts html files into markdown format,create_tool
 make a tool to scrape search results from duckduckgo,create_tool
-zero create a tool to generate UUID strings,create_toolcreate a new tool that lets you check google maps,chat
+zero create a tool to generate UUID strings,create_tool
+create a new tool that lets you check google maps,create_tool
 create python code that says hello,coding
-can you create a tool that give ma randdom number,chat
+can you create a tool that gives me a random number,create_tool
+write a Python script that says hello,coding
+write Python code to parse a CSV file,coding
+help me debug this Python function,coding
+create a Python function to sort a list,coding
+build a small Python program,coding
+fix this error in my code,coding
+create a tool that converts temperatures,create_tool
+make a new tool for ZERO to calculate percentages,create_tool
+build a ZERO tool that checks whether a website is online,create_tool
+add a new tool to ZERO,create_tool
+build a Python web scraper for news articles,coding
+create a REST API endpoint using FastAPI,coding
+make a simple calculator program in C++,coding
+build a binary search algorithm in Python,coding
+create a React component for a drop-down menu,coding
+make a script that converts Markdown to HTML,coding
+build a custom Docker container for Node.js,coding
+create a function to validate email addresses,coding
+make a CLI utility to rename files in bulk,coding
+build a responsive CSS flexbox layout,coding
+create a script to backup MySQL database automatically,coding
+make a Python script that generates QR codes,coding
+build a simple key-value store in memory,coding
+create a microservice using Go and gRPC,coding
+make an automated test script with PyTest,coding
+build a rate limiter middleware for Express,coding
+create a custom exception in Python,coding
+make a script to fetch weather data from an API,coding
+build a queue data structure from scratch,coding
+create a script to clean up temporary files,coding
+implement Dijkstra's algorithm in Java,coding
+develop a script to parse log files for errors,coding
+construct a linked list class in C++,coding
+design a relational database schema for e-commerce,coding
+implement JWT authentication in Node.js,coding
+develop a machine learning model using scikit-learn,coding
+construct a recursion tree for Fibonacci numbers,coding
+design an abstract base class in Python,coding
+implement quicksort algorithm in C#,coding
+develop a Telegram bot using Python,coding
+construct a regex to extract URLs from text,coding
+design a dark mode theme toggle with Tailwind CSS,coding
+implement a thread pool in Rust,coding
+develop an automated deployment shell script,coding
+construct a hash map implementation from scratch,coding
+design a GraphQL schema for user profiles,coding
+implement custom sorting for a list of objects,coding
+develop a web crawler with Scrapy,coding
+construct a stack data structure in Swift,coding
+design a database migration script in SQL,coding
+generate a random password generator script,coding
+code a function to reverse a string in place,coding
+set up a Redis caching layer in Python,coding
+generate unit tests for a payment module,coding
+code a script to monitor GPU memory usage,coding
+set up OAuth2 login flow with Google,coding
+generate mock JSON data for API testing,coding
+code an image resizer script using Pillow,coding
+set up a WebSocket connection in JavaScript,coding
+generate PDF invoices programmatically,coding
+code a matrix multiplication function in C,coding
+set up a CI/CD workflow with GitHub Actions,coding
+generate a bar chart using Matplotlib,coding
+code a decorator to log execution time in Python,coding
+set up an SQLite database connection in Python,coding
+generate CSV reports from PostgreSQL queries,coding
+code a depth-first search graph traversal,coding
+set up CORS headers in a Flask backend,coding
+generate synthetic dataset using NumPy,coding
+code a custom React hook for window resizing,coding
+how to merge two dictionaries in Python,coding
+script to check open ports on a remote server,coding
+function to remove duplicates from an array,coding
+how to handle async calls with async and await,coding
+script for scraping stock quotes automatically,coding
+function to check if a word is a palindrome,coding
+how to parse command line arguments in Python,coding
+script to extract table data from PDF files,coding
+function that calculates prime numbers up to N,coding
+how to implement pagination in a REST API,coding
+script for sending Slack webhooks on error,coding
+function to flatten a deeply nested array,coding
+how to convert JSON string to Python dictionary,coding
+script to sync local files with S3 bucket,coding
+function that finds the intersection of two sets,coding
+how to handle file uploads in Express.js,coding
+script to split large CSV files into smaller parts,coding
+function to calculate execution time of code,coding
+how to set up environment variables in Python,coding
+script for monitoring CPU temperature in Linux,coding
+refactor this legacy Python loop into a list comprehension,coding
+optimize this SQL query for faster join times,coding
+debug why this recursive function hits max stack depth,coding
+fix memory leak issue in C++ pointer allocation,coding
+refactor monolithic function into smaller helper modules,coding
+optimize pandas DataFrame processing speed,coding
+debug CORS error in JavaScript fetch request,coding
+fix syntax error in nested JSON structure,coding
+write a script to validate form inputs,coding
+convert synchronous code to asynchronous with asyncio,coding
+parse XML data into a structured dictionary,coding
+extract EXIF metadata from JPEG images,coding
+encrypt sensitive string using AES encryption,coding
+normalize unstructured text data for NLP,coding
+compress image files without losing resolution,coding
+connect Python to MongoDB using PyMongo,coding
+scrape pagination links from an e-commerce site,coding
+build a command line interface with Click,coding
+format Python code using Black formatter,coding
+write a unit test for database connection pool,coding
+write a Python script that says hello,coding
+write Python code to parse a CSV file,coding
+write a script to scrape data from a website,coding
+write a Python script to send an automated email,coding
+write code to connect to a MySQL database,coding
+write a Python script to download files from a URL,coding
+write a script to rename files in bulk,coding
+write Python code to read a JSON file,coding
+write a Python script to monitor system CPU usage,coding
+write a script to convert PNG images to JPG,coding
+write code to implement a binary search tree,coding
+write a Python function to check for palindromes,coding
+write a script to sort a list using quicksort,coding
+write code to solve the two sum problem,coding
+write a function to reverse a linked list,coding
+write Python code to calculate Fibonacci numbers recursively,coding
+write a script to implement a queue using two stacks,coding
+write code to find the shortest path in a graph,coding
+write a function to check if two strings are anagrams,coding
+write Python code to find duplicate elements in an array,coding
+write a REST API using Flask,coding
+write a JavaScript script to fetch data from an API,coding
+write HTML and CSS for a responsive navigation bar,coding
+write a Node.js script to create a simple web server,coding
+write React code for an interactive counter button,coding
+write a Python FastAPI endpoint to handle POST requests,coding
+write code to validate an email address regex in JavaScript,coding
+write a script to parse XML responses from a web service,coding
+write CSS styling for a dark mode toggle button,coding
+write JavaScript code to validate a user registration form,coding
+write a Python script to read a text file line by line,coding
+write code to count word frequencies in a document,coding
+write a script to extract text from a PDF file,coding
+write Python code to zip and unzip archive files,coding
+write a script to search for specific text patterns in a log file,coding
+write code to append data to an existing text file,coding
+write a Python function to clean HTML tags from a string,coding
+write a script to split a large file into smaller chunks,coding
+write Python code to encrypt and decrypt string messages,coding
+write a script to export SQL query results to an Excel spreadsheet,coding
+write a script to take automated screen captures,coding
+write Python code to resize images in a directory,coding
+write a script to clean up temporary system files,coding
+write code to ping a list of IP addresses and report status,coding
+write a Python script to control a web browser using Selenium,coding
+write a script to schedule a task to run every hour,coding
+write Python code to extract metadata from EXIF photos,coding
+write a script to monitor directory changes in real time,coding
+write code to copy files to a backup server over SSH,coding
+write a Python script to parse command line arguments,coding
+write Python code to train a linear regression model with scikit-learn,coding
+write a script to normalize data using pandas,coding
+write code to plot a bar chart with matplotlib,coding
+write a Python script to filter rows in a pandas DataFrame,coding
+write code to perform sentiment analysis on text input,coding
+write a script to calculate standard deviation of a dataset,coding
+write Python code to split data into train and test sets,coding
+write a script to generate synthetic test data using numpy,coding
+write code to create a confusion matrix for classification evaluation,coding
+write a Python script to clean missing values in a dataset,coding
+write a C++ script to implement a custom memory allocator,coding
+write Java code to demonstrate object-oriented inheritance,coding
+write a C# script to read configuration settings from appsettings.json,coding
+write a C++ program that reads user input and prints output,coding
+write Java code to handle exceptions gracefully,coding
+write a C# function to query a list using LINQ,coding
+write C++ code to implement multithreading using std::thread,coding
+write a Java script to establish a TCP socket server connection,coding
+write C# code to serialize an object to JSON format,coding
+write a C++ program to demonstrate operator overloading,coding
+write a Python script to execute SQL SELECT queries,coding
+write code to insert multiple records into a PostgreSQL database,coding
+write a script to migrate data from MongoDB to MySQL,coding
+write Python code to manage database connection pooling,coding
+write a script to backup a SQLite database file,coding
+write code to query a Redis key-value store in Python,coding
+write a script to parse database log files for slow queries,coding
+write Python code to map database tables using SQLAlchemy,coding
+write a script to generate random data for database populating,coding
+write code to bulk insert CSV rows into a database table,coding
+write a Bash script to deploy a Docker container,coding
+write a Python script to hash passwords using bcrypt,coding
+write code to generate JWT tokens for user authorization,coding
+write a script to generate SSH public and private key pairs,coding
+write Python code to check SSL certificate expiration dates,coding
+write a shell script to monitor disk space usage,coding
+write code to rate limit API requests in a web application,coding
+write a Python script to scan open network ports,coding
+write a script to automate Git commits and pushes,coding
+write Python code to validate CSRF tokens,coding
+write unit tests using unittest for a Python module,coding
+write pytest code to mock API response calls,coding
+write a Python class to represent a bank account,coding
+write code to implement the Singleton design pattern,coding
+write a Python decorator to log function execution time,coding
+write a custom exception class in Python,coding
+write code to handle asynchronous file reads with asyncio,coding
+write unit tests for a JavaScript React component using Jest,coding
+write Python code to benchmark performance between two functions,coding
+write a script to automate static code analysis checks,coding
+write a python program that says hello in 3 lanuages at random,coding
+can you create a tool that allows you to acces google maps,create_tool
+"can you try to use the google map tools, just as a test",chat
+"create a tool that allows you to open a webcam using cv2, and run a yolo model on it",create_tool
+are you able to edit files,chat
+can you create a python code that opens a webcam using cv2,coding
+are you able to run that file now?,chat
+isnt on of your tools to run code?,chat
+hello?,chat

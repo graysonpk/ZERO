@@ -2,7 +2,7 @@ import cv2
 
 # Initialize the webcam. '0' is usually the default built-in camera.
 # If you have an external USB webcam, you might need to change 0 to 1 or 2.
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(2)
 
 # Check if the webcam opened successfully
 if not cap.isOpened():

@@ -358,10 +358,26 @@ def fast_path(intent, user_input):
     if intent == "notes":
         if any(w in text for w in ["read", "show", "what"]):
             return {"response": "Reading your notes sir.", "short_response": "Reading notes.", "actions": [{"tool": "read_notes", "params": {}}], "steps": [], "memory": ""}
-    if intent == "coding":
-        CodeZERO_agent(user_input,False)
-    if intent  == "create_tool":
-        CodeZERO_agent(user_input,True)
+    if intent in {"coding", "create_tool"}:
+        creating_tool = intent == "create_tool"
+        result = CodeZERO_agent(user_input, creating_tool)
+        if result is None:
+            response_text = "I couldn't create a coding plan. Check the coding-agent output for details."
+        elif isinstance(result, dict):
+            response_text = result.get("summary") or json.dumps(result, ensure_ascii=False)
+        else:
+            response_text = str(result)
+
+        if creating_tool and result is not None:
+            refresh_tools()
+
+        return {
+            "response": response_text,
+            "short_response": response_text,
+            "actions": [],
+            "steps": [],
+            "memory": "",
+        }
 
         
 
@@ -374,13 +390,18 @@ from intent_model import *
 import pickle
 import numpy as np
 
-with open("intent_model.pkl", "rb") as f:
-    data = pickle.load(f)
+def load_intent_model():
+    global intent_model, intent_vocab, intent_word_to_index, INTENTS
+    with open("intent_model.pkl", "rb") as f:
+        model_data = pickle.load(f)
 
-intent_model = data["model"]
-intent_vocab = data["vocab"]
-intent_word_to_index = data["word_to_index"]
-INTENTS = data["intents"]
+    intent_model = model_data["model"]
+    intent_vocab = model_data["vocab"]
+    intent_word_to_index = model_data["word_to_index"]
+    INTENTS = model_data["intents"]
+
+
+load_intent_model()
 
 def get_intent(text):
     global last_INTENT
@@ -391,6 +412,11 @@ def get_intent(text):
     score = confidence[0][prediction[0]] * 100
     add_to_training_data(text, intent)
     return intent, score
+
+
+def train_and_reload_intent_model():
+    train_intent_model()
+    load_intent_model()
 
 import sqlite3
 def reset_all_conversations():
@@ -652,7 +678,7 @@ def handle_menu(choice):
     elif choice == "2":
         print("\n  Update coming soon sir.")
     elif choice == "3":
-        create_demon_thread(train_intent_model())
+        create_demon_thread(train_and_reload_intent_model)
         print("training model....")
         main()
         

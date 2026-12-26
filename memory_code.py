@@ -144,10 +144,10 @@ def print_conversations():
         print()
 
 import sqlite3
-from main import conversation_history
-from main import last_INTENT
 
 def reset_all_data():
+    from main import conversation_history, last_INTENT
+
     conn = sqlite3.connect("zero_conversations.db")
     cursor = conn.cursor()
     cursor.execute("DELETE FROM messages")
